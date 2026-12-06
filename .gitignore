@@ -218,3 +218,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+data/
+*.parquet
+metastore_db/
+spark-warehouse/
+
+.DS_Store
