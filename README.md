@@ -9,6 +9,7 @@ Best model: gradient boosting, 0.906 cross-validated score (1 minus RMSE) on our
 ## Pipeline
 
 1. `scripts/build_clean_windows.py` cleans the site recordings into 15-minute background windows (Pragya).
+   `scripts/make_cleaning_tables.py` builds the two cleaning tables used in the paper from the same raw files.
 2. `scripts/build_labeled_windows.py` mixes in a vessel passage and computes the label (Joshua).
 3. `src/uvnc/features.py` builds 90 features per window (Madeleine).
 4. `scripts/train_models.py` fits ridge, tree, forest, and boosting with one site held out at a time, and writes the scores and submission (Levi).
@@ -19,6 +20,7 @@ Best model: gradient boosting, 0.906 cross-validated score (1 minus RMSE) on our
 python -m pip install -r requirements.txt
 python -m pytest tests
 python scripts/build_clean_windows.py --data-dir /path/to/South_African_Real_Acoustics
+python scripts/make_cleaning_tables.py --data-dir /path/to/South_African_Real_Acoustics
 python scripts/build_labeled_windows.py
 python scripts/train_models.py
 ```
