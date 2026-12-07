@@ -1,9 +1,6 @@
 # Handoff
 
-Labeled training windows are on `joshua/labeled-windows`. That branch includes
-Pragya's cleaning and the script that mixes a vessel into those windows.
-Madeleine and Levi should start there. Everyone still shares the report and
-the presentation.
+Everything is merged into `main`: cleaning, labeled windows, features, and models. Everyone shares the report and the presentation.
 
 ## Run
 
@@ -19,7 +16,7 @@ python scripts/train_models.py
 python tests/test_models.py
 ```
 
-The other files in `tests/` run the same way. The two scripts need the unzipped South African recordings, which stay outside git. Open `notebooks/labeled_window_demo.ipynb` from the repo root or from `notebooks/`.
+The other files in `tests/` run the same way. The scripts need the unzipped South African recordings, which stay outside git. Open `notebooks/labeled_window_demo.ipynb` from the repo root or from `notebooks/`.
 
 ## Data contract
 
