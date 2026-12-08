@@ -7,10 +7,12 @@ Everything is merged into `main`: cleaning, labeled windows, features, and model
 From the repo root:
 
 ```bash
+python3 tests/test_cleaning.py
 python -m pip install -r requirements.txt
 python tests/test_pipeline.py
 python tests/test_labeled_windows.py
 python scripts/build_clean_windows.py --data-dir /path/to/South_African_Real_Acoustics
+python scripts/make_cleaning_tables.py --data-dir /path/to/South_African_Real_Acoustics
 python scripts/build_labeled_windows.py
 python scripts/train_models.py
 python tests/test_models.py

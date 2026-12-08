@@ -1,0 +1,8 @@
+Check,Rows that fail
+Duration between 55 and 65 seconds,16918
+All 25 bands have a value,0
+Loudest band at least 6 dB above quietest,4974
+Quietest band at least 20 dB,654
+Not a repeat of the previous row,649
+Removed in total,21775
+Raw rows,1715779
