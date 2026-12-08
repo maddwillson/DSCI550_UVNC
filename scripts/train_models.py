@@ -139,7 +139,14 @@ def main(argv=None):
     make_submission(test["ID"], share, path=out)
 
     scores = result["scores"].set_index("model")
-    print(result["scores"].round(4).to_string(index=False))
+    shown = result["scores"].copy()
+    for col in shown.columns:
+        if col.endswith("_seconds"):
+            shown[col] = shown[col].round(1)
+        elif col != "model":
+            shown[col] = shown[col].round(4)
+    print("sorted by site_mean_rmse (lower is better); the best learned model is submitted")
+    print(shown.to_string(index=False))
     print(f"\nsubmitting {name}: test share mean {share.mean():.3f}, median {np.median(share):.3f}")
     print(f"wrote {out}")
     # One line per submission file. public_score is filled in by hand later.

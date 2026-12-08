@@ -16,13 +16,22 @@ Best model: gradient boosting, 0.906 cross-validated score (1 minus RMSE) on our
 
 ## Run
 
+Run the cleaning-rule tests first, then the rest:
+
 ```bash
+python3 tests/test_cleaning.py
 python -m pip install -r requirements.txt
 python -m pytest tests
 python scripts/build_clean_windows.py --data-dir /path/to/South_African_Real_Acoustics
 python scripts/make_cleaning_tables.py --data-dir /path/to/South_African_Real_Acoustics
 python scripts/build_labeled_windows.py
 python scripts/train_models.py
+```
+
+`scripts/train_models.py` takes about 13 minutes on the full data. For a quick check, cap the rows per site and write to scratch folders so the saved reports and submission are not overwritten:
+
+```bash
+python scripts/train_models.py --max-per-site 2000 --no-log --reports /tmp/uvnc_reports --submissions /tmp/uvnc_submissions
 ```
 
 The South African recordings and the generated `data/` files are not in the repo. Notebooks are in `notebooks/`, scores are in `reports/`, and the submission is in `submissions/`. Details on the data contract and function names are in [HANDOFF.md](HANDOFF.md).
